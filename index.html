@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofoliul meu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Portofoliul meu</h1>
+    <nav>
+      <button class="nav-btn active" data-section="projects">Proiecte</button>
+      <button class="nav-btn" data-section="studies">Studii &amp; Experiență</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Secțiunea 1: Proiecte -->
+    <section id="projects" class="section">
+      <div class="controls">
+        <input type="text" id="search" placeholder="Caută după nume...">
+        <select id="language-filter">
+          <option value="all">Toate limbajele</option>
+        </select>
+        <select id="sort">
+          <option value="newest">Dată: cele mai noi</option>
+          <option value="oldest">Dată: cele mai vechi</option>
+        </select>
+      </div>
+      <p id="error" class="error hidden"></p>
+      <p id="loading">Se încarcă proiectele...</p>
+      <div id="repos" class="grid"></div>
+    </section>
+
+    <!-- Secțiunea 2: Studii -->
+    <section id="studies" class="section hidden">
+      <form id="studies-form">
+        <input type="text" id="institution" placeholder="Instituție" required>
+        <input type="text" id="period" placeholder="Perioadă (ex: 2022 - 2026)" required>
+        <textarea id="description" placeholder="Descriere" required></textarea>
+        <button type="submit">Adaugă</button>
+      </form>
+      <p id="studies-error" class="error hidden"></p>
+      <div id="studies-list" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
